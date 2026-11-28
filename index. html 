@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html><head><title>Smart Study Buddy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{font-family:Arial;text-align:center;padding:20px;background:#FFF3E0}
+button{font-size:50px;padding:20px;border-radius:50%;border:none;background:#FF6B00}
+.box{background:white;padding:20px;border-radius:15px;margin-top:20px}</style>
+</head><body>
+<h1>🎙️ Smart Study Buddy</h1>
+<p>Speak in Telugu / English - Nenu meeku help chestha!</p>
+<button onclick="start()">🎤</button>
+<p>Tap Mic & Speak: "Repu Maths exam undi"</p>
+<div class="box"><b>You Said:</b><p id="you">...</p><b>Buddy Says:</b><p id="buddy">...</p></div>
+<script>
+function start(){
+  const rec = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+  rec.lang='te-IN';
+  rec.onresult=(e)=>{
+    let text=e.results[0][0].transcript;
+    document.getElementById('you').innerText=text;
+    let reply="Super! Nenu meekosam study plan ready chesthunna. First 30 mins - Formulas chaduvukondi, Next 30 mins - Important problems practice cheyyandi.";
+    if(text.toLowerCase().includes('maths')||text.toLowerCase().includes('math')) reply="Maths kosam: 1. Formulas 30 mins, 2. Pythagoras problems 30 mins, 3. Previous paper 1 hour. Nuvvu cheyyagalavu!";
+    if(text.toLowerCase().includes('science')) reply="Science kosam: 1. Diagrams chudandi, 2. Definitions by heart, 3. 10 important questions practice cheyyandi.";
+    document.getElementById('buddy').innerText=reply;
+    let s=new SpeechSynthesisUtterance(reply); s.lang='te-IN'; speechSynthesis.speak(s);
+  }; rec.start();
+}
+</script></body></html>
